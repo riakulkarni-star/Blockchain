@@ -1,4 +1,4 @@
-1 & 2: 
+1 & 2: (Git Commands)
 print("Monitoring system started")
 
 git init
@@ -37,7 +37,7 @@ git add .
 git commit -m "Add urine test program"
 git push origin main
 
-6-10:
+6-10: (Download dataset and preprocess)
 pip install pandas scikit-learn
 
 import pandas as pd
@@ -64,7 +64,7 @@ dvc add battery.csv
 git add .
 git commit -m "Dataset version 1"
 
-11 & 12:
+11 & 12: (Download dataset and Decision Tree)
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
@@ -99,7 +99,8 @@ create empty requirements.txt
 docker build -t monitoring-app .
 docker run --rm monitoring-app
 
-15-17: Create .github/workflows/python.yml
+15-17: CI/CD Pipeline
+Create .github/workflows/python.yml
 name: Python CI
 
 on: [push]
@@ -115,9 +116,24 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python main.py
 
-18:
+18: Security with Trivy
+main.py: 
+print("Satellite Monitoring System Running")
 
-19: pip install fastapi uvicorn
+dockerfile: 
+FROM python:3.11-slim
+WORKDIR /app
+COPY main.py .
+CMD ["python", "main.py"]
+
+
+docker build -t satellite-app .
+docker images
+trivy image satellite-app
+trivy image --severity HIGH,CRITICAL satellite-app
+
+19: Security with FastAPI
+pip install fastapi uvicorn
 create main.py
 
 from fastapi import FastAPI, Header, HTTPException
@@ -138,7 +154,7 @@ curl http://127.0.0.1:8000/predict
 
 curl -H "X-API-Key: secret123" http://127.0.0.1:8000/predict
 
-20:
+20: Download dataset Data Drift Detection
 import pandas as pd
 
 old = pd.read_csv("reference.csv")
